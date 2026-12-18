@@ -1,0 +1,18 @@
+{
+  "interval_minutes": 15,
+  "timeout_ms": 15000,
+  "targets": [
+    { "name": "console", "url": "https://console.omnistu.com/", "expect": 200 },
+    { "name": "console app", "url": "https://console.omnistu.com/app", "expect": 200 },
+    { "name": "public page", "url": "https://app.omnistu.com/", "expect": 200 },
+    { "name": "privacy policy", "url": "https://console.omnistu.com/privacy", "expect": 200 },
+    { "name": "terms", "url": "https://console.omnistu.com/terms", "expect": 200 },
+    { "name": "support", "url": "https://console.omnistu.com/support", "expect": 200 },
+    { "name": "refunds", "url": "https://console.omnistu.com/refunds", "expect": 200 },
+    { "name": "provider address", "url": "https://34-14-154-99.sslip.io/", "expect": 200 },
+    { "name": "google site verification", "url": "https://app.omnistu.com/googleb0a50947b69323fb.html", "expect": 200 },
+    { "name": "telegram webhook refuses unsigned", "url": "https://app.omnistu.com/v1/chat-webhooks/telegram", "method": "POST", "expect": 403 },
+    { "name": "other /v1 stays closed", "url": "https://app.omnistu.com/v1/items", "expect": 404 },
+    { "name": "mode endpoint needs auth", "url": "https://console.omnistu.com/api/mode", "expect": 401 }
+  ]
+}
