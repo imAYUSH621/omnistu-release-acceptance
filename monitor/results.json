@@ -1,0 +1,96 @@
+{
+  "check_id": "omnistu-public-surfaces",
+  "at": "2026-12-18T17:21:34.016Z",
+  "location": "github-actions:unknown",
+  "surfaces": [
+    {
+      "name": "console",
+      "url": "https://console.omnistu.com/",
+      "status": 200,
+      "ok": true,
+      "ms": 1159
+    },
+    {
+      "name": "console app",
+      "url": "https://console.omnistu.com/app",
+      "status": 200,
+      "ok": true,
+      "ms": 1136
+    },
+    {
+      "name": "public page",
+      "url": "https://app.omnistu.com/",
+      "status": 200,
+      "ok": true,
+      "ms": 1246
+    },
+    {
+      "name": "privacy policy",
+      "url": "https://console.omnistu.com/privacy",
+      "status": 200,
+      "ok": true,
+      "ms": 365
+    },
+    {
+      "name": "terms",
+      "url": "https://console.omnistu.com/terms",
+      "status": 200,
+      "ok": true,
+      "ms": 384
+    },
+    {
+      "name": "support",
+      "url": "https://console.omnistu.com/support",
+      "status": 200,
+      "ok": true,
+      "ms": 364
+    },
+    {
+      "name": "refunds",
+      "url": "https://console.omnistu.com/refunds",
+      "status": 200,
+      "ok": true,
+      "ms": 390
+    },
+    {
+      "name": "provider address",
+      "url": "https://34-14-154-99.sslip.io/",
+      "status": 200,
+      "ok": true,
+      "ms": 1112
+    },
+    {
+      "name": "google site verification",
+      "url": "https://app.omnistu.com/googleb0a50947b69323fb.html",
+      "status": 200,
+      "ok": true,
+      "ms": 380
+    },
+    {
+      "name": "telegram webhook refuses unsigned",
+      "url": "https://app.omnistu.com/v1/chat-webhooks/telegram",
+      "status": 403,
+      "ok": true,
+      "ms": 1113
+    },
+    {
+      "name": "other /v1 stays closed",
+      "url": "https://app.omnistu.com/v1/items",
+      "status": 404,
+      "ok": true,
+      "ms": 390
+    },
+    {
+      "name": "mode endpoint needs auth",
+      "url": "https://console.omnistu.com/api/mode",
+      "status": 401,
+      "ok": true,
+      "ms": 361
+    }
+  ],
+  "heartbeat": {
+    "at": "2026-12-18T17:19:19.605Z",
+    "age_minutes": 2,
+    "stale": false
+  }
+}

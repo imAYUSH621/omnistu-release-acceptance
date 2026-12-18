@@ -76,6 +76,27 @@ if (heartbeat.stale) {
 }
 console.log(`\n${results.length} checks, ${failed.length} failed, heartbeat ${heartbeat.stale ? "STALE" : "fresh"}`);
 
+// The machine-readable record of the run. The decision rules read this instead of probing again, so there
+// is one probe and one place the rules live. One object per run: a probe that never answered keeps
+// status "unreachable" and carries its detail, because "unreachable" and "answered 500" are different
+// failures and a status code alone cannot tell them apart.
+const record = {
+  check_id: config.check_id ?? "omnistu-public-surfaces",
+  at: new Date().toISOString(),
+  location: "github-actions:" + (process.env.RUNNER_OS ?? "unknown").toLowerCase(),
+  ...(process.env.RELEASE ? { release: process.env.RELEASE } : {}),
+  surfaces: results.map((r) => ({
+    name: r.name,
+    url: r.url,
+    status: r.status,
+    ok: r.ok,
+    ms: r.ms,
+    ...(r.detail ? { detail: r.detail } : {}),
+  })),
+  heartbeat: { at: heartbeat.at, age_minutes: heartbeat.ageMinutes, stale: heartbeat.stale },
+};
+writeFileSync(join(here, "results.json"), `${JSON.stringify(record, null, 2)}\n`);
+
 const summary = [
   ...results.map((r) => `- ${r.ok ? "ok" : "**FAIL**"} \`${r.status}\` ${r.name} <${r.url}> (expected ${r.expected})`),
   ...(heartbeat.stale ? [`- **FAIL** monitor heartbeat: last run ${heartbeat.at ?? "never"}, ${heartbeat.ageMinutes ?? "?"} minutes ago (allowed ${intervalMinutes * 2})`] : []),

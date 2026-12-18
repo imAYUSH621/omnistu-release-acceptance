@@ -10,7 +10,7 @@ name: monitor
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
         id: check
         continue-on-error: true
         env:
-          MONITOR_INTERVAL_MINUTES: "15"
+          MONITOR_INTERVAL_MINUTES: "5"
         run: node monitor/check.mjs
 
       - name: record the heartbeat
@@ -40,7 +40,7 @@ jobs:
           node -e 'const fs=require("node:fs");fs.writeFileSync("heartbeat.json",JSON.stringify({at:new Date().toISOString(),run:process.env.GITHUB_RUN_ID},null,2)+"\n")'
           git config user.name "omnistu monitor"
           git config user.email "monitor@users.noreply.github.com"
-          git add heartbeat.json
+          git add heartbeat.json monitor/results.json monitor-result.md
           git diff --cached --quiet || git commit -q -m "heartbeat: run ${{ github.run_id }}"
           git push
 

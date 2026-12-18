@@ -1,4 +1,5 @@
 {
+  "check_id": "omnistu-public-surfaces",
   "interval_minutes": 15,
   "timeout_ms": 15000,
   "targets": [
