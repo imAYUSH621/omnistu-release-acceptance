@@ -80,9 +80,19 @@ console.log(`\n${results.length} checks, ${failed.length} failed, heartbeat ${he
 // is one probe and one place the rules live. One object per run: a probe that never answered keeps
 // status "unreachable" and carries its detail, because "unreachable" and "answered 500" are different
 // failures and a status code alone cannot tell them apart.
+// Lateness: how long after its cron slot a scheduled run actually started. One run says nothing; a week of
+// them is a distribution, and that is the only way to learn what GitHub's queue really costs. A manual
+// dispatch has no slot, so both fields are null there rather than zero.
+const nowDate = new Date();
+const scheduled = process.env.GITHUB_EVENT_NAME === "schedule";
+const slotMs = intervalMinutes * 60 * 1000;
+const scheduledAt = scheduled ? new Date(Math.floor(nowDate.getTime() / slotMs) * slotMs) : null;
+
 const record = {
   check_id: config.check_id ?? "omnistu-public-surfaces",
-  at: new Date().toISOString(),
+  at: nowDate.toISOString(),
+  scheduled_at: scheduledAt ? scheduledAt.toISOString() : null,
+  lateness_s: scheduledAt ? Math.round((nowDate.getTime() - scheduledAt.getTime()) / 1000) : null,
   location: "github-actions:" + (process.env.RUNNER_OS ?? "unknown").toLowerCase(),
   ...(process.env.RELEASE ? { release: process.env.RELEASE } : {}),
   surfaces: results.map((r) => ({

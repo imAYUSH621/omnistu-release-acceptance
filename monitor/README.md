@@ -16,11 +16,16 @@ timeout on a single surface) + 2.25 (the whole run) = 7.5 minutes, which leaves 
 GitHub's queue. At `*/15` the same sum is 17.25 minutes before the queue is counted at all, which blows the
 limit by itself. If the schedule ever moves back out, the packet's number has to move with it.
 
-**The record.** `monitor/results.json` is one object per run - `check_id`, `at`, `location`, an optional
-`release`, a `heartbeat` block, and a `surfaces` array of `{name, url, status, ok, ms}`. A probe that never
+**The record.** `monitor/results.json` is one object per run - `check_id`, `at`, `scheduled_at`,
+`lateness_s`, `location`, an optional `release`, a `heartbeat` block, and a `surfaces` array of `{name, url, status, ok, ms}`. A probe that never
 answered keeps `status: "unreachable"` and carries a `detail` string, because "unreachable" and "answered
 500" are different failures and a status code alone cannot tell them apart. The decision rules read this
 file rather than probing again: one probe, one place the rules live, and the rules stay private.
+
+`scheduled_at` is the cron slot the run belongs to and `lateness_s` is how far after it the run actually
+started; both are null on a manual dispatch, because a dispatch has no slot. One run's lateness is an
+anecdote - a week of them is a distribution, and that is the only honest way to know what the queue costs
+at peak.
 
 **The heartbeat is the point.** GitHub disables scheduled workflows on a repository that goes quiet, and a
 monitor that stops silently is worse than no monitor. So every run writes `heartbeat.json`, and every run
