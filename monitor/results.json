@@ -1,8 +1,8 @@
 {
   "check_id": "omnistu-public-surfaces",
-  "at": "2026-12-21T05:17:56.936Z",
-  "scheduled_at": "2026-12-21T05:15:00.000Z",
-  "lateness_s": 177,
+  "at": "2026-12-21T13:19:18.900Z",
+  "scheduled_at": "2026-12-21T13:15:00.000Z",
+  "lateness_s": 259,
   "location": "github-actions:linux",
   "surfaces": [
     {
@@ -10,28 +10,28 @@
       "url": "https://console.omnistu.com/",
       "status": 200,
       "ok": true,
-      "ms": 1298
+      "ms": 1046
     },
     {
       "name": "console app",
       "url": "https://console.omnistu.com/app",
       "status": 200,
       "ok": true,
-      "ms": 768
+      "ms": 759
     },
     {
       "name": "public page",
       "url": "https://app.omnistu.com/",
       "status": 200,
       "ok": true,
-      "ms": 904
+      "ms": 762
     },
     {
       "name": "privacy policy",
       "url": "https://console.omnistu.com/privacy",
       "status": 200,
       "ok": true,
-      "ms": 261
+      "ms": 247
     },
     {
       "name": "terms",
@@ -45,7 +45,7 @@
       "url": "https://console.omnistu.com/support",
       "status": 200,
       "ok": true,
-      "ms": 251
+      "ms": 235
     },
     {
       "name": "refunds",
@@ -59,40 +59,40 @@
       "url": "https://34-14-154-99.sslip.io/",
       "status": 200,
       "ok": true,
-      "ms": 1024
+      "ms": 1093
     },
     {
       "name": "google site verification",
       "url": "https://app.omnistu.com/googleb0a50947b69323fb.html",
       "status": 200,
       "ok": true,
-      "ms": 251
+      "ms": 230
     },
     {
       "name": "telegram webhook refuses unsigned",
       "url": "https://app.omnistu.com/v1/chat-webhooks/telegram",
       "status": 403,
       "ok": true,
-      "ms": 812
+      "ms": 922
     },
     {
       "name": "other /v1 stays closed",
       "url": "https://app.omnistu.com/v1/items",
       "status": 404,
       "ok": true,
-      "ms": 254
+      "ms": 271
     },
     {
       "name": "mode endpoint needs auth",
       "url": "https://console.omnistu.com/api/mode",
       "status": 401,
       "ok": true,
-      "ms": 251
+      "ms": 242
     }
   ],
   "heartbeat": {
-    "at": "2026-12-20T23:58:43.624Z",
-    "age_minutes": 319,
+    "at": "2026-12-21T05:17:57.053Z",
+    "age_minutes": 481,
     "stale": true
   }
 }
