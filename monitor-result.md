@@ -1,4 +1,4 @@
-Run 51846504079 at 2026-12-25T20:53:36.588Z
+Run 51874050879 at 2026-12-26T00:57:06.026Z
 
 - ok `200` console <https://console.omnistu.com/> (expected 200)
 - ok `200` console app <https://console.omnistu.com/app> (expected 200)
@@ -12,4 +12,4 @@ Run 51846504079 at 2026-12-25T20:53:36.588Z
 - ok `403` telegram webhook refuses unsigned <https://app.omnistu.com/v1/chat-webhooks/telegram> (expected 403)
 - ok `404` other /v1 stays closed <https://app.omnistu.com/v1/items> (expected 404)
 - ok `401` mode endpoint needs auth <https://console.omnistu.com/api/mode> (expected 401)
-- **FAIL** monitor heartbeat: last run 2026-12-25T15:38:33.971Z, 315 minutes ago (allowed 10)
+- **FAIL** monitor heartbeat: last run 2026-12-25T20:53:36.639Z, 243 minutes ago (allowed 10)
