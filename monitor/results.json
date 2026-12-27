@@ -1,8 +1,8 @@
 {
   "check_id": "omnistu-public-surfaces",
-  "at": "2026-12-27T15:39:27.261Z",
-  "scheduled_at": "2026-12-27T15:35:00.000Z",
-  "lateness_s": 267,
+  "at": "2026-12-27T20:05:39.043Z",
+  "scheduled_at": "2026-12-27T20:05:00.000Z",
+  "lateness_s": 39,
   "location": "github-actions:linux",
   "surfaces": [
     {
@@ -10,89 +10,89 @@
       "url": "https://console.omnistu.com/",
       "status": 200,
       "ok": true,
-      "ms": 879
+      "ms": 822
     },
     {
       "name": "console app",
       "url": "https://console.omnistu.com/app",
       "status": 200,
       "ok": true,
-      "ms": 808
+      "ms": 745
     },
     {
       "name": "public page",
       "url": "https://app.omnistu.com/",
       "status": 200,
       "ok": true,
-      "ms": 702
+      "ms": 708
     },
     {
       "name": "privacy policy",
       "url": "https://console.omnistu.com/privacy",
       "status": 200,
       "ok": true,
-      "ms": 255
+      "ms": 227
     },
     {
       "name": "terms",
       "url": "https://console.omnistu.com/terms",
       "status": 200,
       "ok": true,
-      "ms": 249
+      "ms": 236
     },
     {
       "name": "support",
       "url": "https://console.omnistu.com/support",
       "status": 200,
       "ok": true,
-      "ms": 250
+      "ms": 227
     },
     {
       "name": "refunds",
       "url": "https://console.omnistu.com/refunds",
       "status": 200,
       "ok": true,
-      "ms": 249
+      "ms": 235
     },
     {
       "name": "provider address",
       "url": "https://34-14-154-99.sslip.io/",
       "status": 200,
       "ok": true,
-      "ms": 781
+      "ms": 835
     },
     {
       "name": "google site verification",
       "url": "https://app.omnistu.com/googleb0a50947b69323fb.html",
       "status": 200,
       "ok": true,
-      "ms": 220
+      "ms": 224
     },
     {
       "name": "telegram webhook refuses unsigned",
       "url": "https://app.omnistu.com/v1/chat-webhooks/telegram",
       "status": 403,
       "ok": true,
-      "ms": 797
+      "ms": 732
     },
     {
       "name": "other /v1 stays closed",
       "url": "https://app.omnistu.com/v1/items",
       "status": 404,
       "ok": true,
-      "ms": 221
+      "ms": 226
     },
     {
       "name": "mode endpoint needs auth",
       "url": "https://console.omnistu.com/api/mode",
       "status": 401,
       "ok": true,
-      "ms": 249
+      "ms": 224
     }
   ],
   "heartbeat": {
-    "at": "2026-12-27T08:36:56.490Z",
-    "age_minutes": 423,
+    "at": "2026-12-27T15:39:27.299Z",
+    "age_minutes": 266,
     "stale": true
   }
 }
